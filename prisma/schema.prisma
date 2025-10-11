@@ -363,7 +363,7 @@ model ExerciseSet {
 model Achievement {
   id             String   @id @default(cuid())
   
-  title          String
+  title          String   @unique
   description    String   @db.Text
   icon           String   // trophy, flame, star, zap, target, award
   

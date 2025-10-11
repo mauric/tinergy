@@ -527,16 +527,21 @@ async function main() {
   ]
 
   for (const exercise of exerciseDefinitions) {
-    await prisma.exerciseDefinition.upsert({
+    // Buscar si existe
+    const existing = await prisma.exerciseDefinition.findFirst({
       where: { 
-        name_userId: { 
-          name: exercise.name, 
-          userId: null 
-        } 
-      },
-      update: {},
-      create: exercise
+        name: exercise.name,
+        userId: null,
+        isGlobal: true
+      }
     })
+    
+    if (!existing) {
+      // Solo crear si no existe
+      await prisma.exerciseDefinition.create({
+        data: exercise
+      })
+    }
   }
 
   console.log(`✅ Created ${exerciseDefinitions.length} exercise definitions`)
