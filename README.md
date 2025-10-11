@@ -69,8 +69,9 @@ Tinergy connects body, purpose, and technology by creating an economy where phys
 ### Prerequisites
 - Node.js 18.17 or later
 - pnpm (recommended) or npm
+- PostgreSQL database (Supabase or local)
 
-### Installation
+### Quick Start (5 minutes)
 
 1. **Clone the repository**
    ```bash
@@ -81,19 +82,28 @@ Tinergy connects body, purpose, and technology by creating an economy where phys
 2. **Install dependencies**
    ```bash
    pnpm install
-   # or
-   npm install
    ```
 
-3. **Run the development server**
+3. **Setup Database** (See [QUICK_START.md](QUICK_START.md) for details)
+   ```bash
+   # Configure .env with your DATABASE_URL
+   cp env.example .env
+   
+   # Deploy database
+   pnpm db:generate
+   pnpm db:push
+   pnpm db:seed
+   ```
+
+4. **Run the development server**
    ```bash
    pnpm dev
-   # or
-   npm run dev
    ```
 
-4. **Open your browser**
+5. **Open your browser**
    Navigate to [http://localhost:3000](http://localhost:3000)
+
+> 📖 **New to the project?** Read [START_HERE.md](START_HERE.md) for a complete guide.
 
 ### Build for Production
 
@@ -219,13 +229,21 @@ While currently in demo mode, Tinergy is designed to integrate with blockchain t
 
 This project is optimized for deployment on [Vercel](https://vercel.com/):
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/tinergy)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/mauric/tinergy)
 
 ## 📝 Scripts
 
 ```bash
 # Development
 pnpm dev          # Start development server
+
+# Database
+pnpm db:generate  # Generate Prisma Client
+pnpm db:push      # Push schema to database
+pnpm db:migrate   # Create migration
+pnpm db:seed      # Seed initial data
+pnpm db:studio    # Open Prisma Studio (database GUI)
+pnpm db:reset     # Reset database (⚠️ deletes all data)
 
 # Production
 pnpm build        # Build for production
@@ -234,6 +252,38 @@ pnpm start        # Start production server
 # Code Quality
 pnpm lint         # Run ESLint
 ```
+
+## 🗄️ Database
+
+Tinergy uses **PostgreSQL** with **Prisma ORM** for data persistence.
+
+### Database Features
+
+- ✅ **17 tables** with optimized indexes
+- ✅ **30+ pre-loaded exercises** with instructions
+- ✅ **6 gamified achievements** (Common → Legendary)
+- ✅ **Workout templates** for reusable routines
+- ✅ **Supersets support** built-in
+- ✅ **Personal records** tracking
+- ✅ **Energy transactions** blockchain-ready
+- ✅ **Multi-measurement types** (reps/sets, time, distance)
+
+### Database Structure
+
+```
+Workout (training session)
+  └─ WorkoutGroup (e.g., "Chest", "Back")
+      └─ ExerciseInstance (executed exercise)
+          └─ ExerciseSet (individual set: 10@80kg)
+```
+
+### Documentation
+
+- 📍 [START_HERE.md](START_HERE.md) - Quick start guide
+- ⚡ [QUICK_START.md](QUICK_START.md) - 5-minute setup
+- 📖 [DATABASE_SETUP.md](DATABASE_SETUP.md) - Complete guide
+- 📊 [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) - Technical reference
+- 📚 [DOCS_INDEX.md](DOCS_INDEX.md) - Full documentation index
 
 ## 🎨 Design System
 
